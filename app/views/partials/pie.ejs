@@ -1,0 +1,20 @@
+<footer class="mt-auto border-t border-slate-200 bg-white">
+  <div class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+    <p>Invernadero Inteligente · Proyecto final de Sistemas de Información Web</p>
+    <p>Sensores y actuadores emulados en el servidor · Actualización por poleo cada <%= (config.pollMs / 1000).toLocaleString('es-MX') %> s</p>
+  </div>
+</footer>
+
+<!-- Contenedor de notificaciones (toasts) -->
+<div id="contenedor-avisos" class="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-stretch gap-2 sm:left-auto sm:right-6 sm:w-96" aria-live="polite"></div>
+
+<!-- Configuración para el código del navegador -->
+<script>window.APP_CONFIG = <%- JSON.stringify(config).replace(/</g, '\\u003c') %>;</script>
+<% if (locals.usaGraficas) { %>
+  <script src="/vendor/chartjs/chart.umd.js"></script>
+<% } %>
+<% (locals.scripts || []).forEach((src) => { %>
+  <script type="module" src="<%= src %>"></script>
+<% }) %>
+</body>
+</html>

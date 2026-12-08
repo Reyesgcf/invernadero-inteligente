@@ -1,0 +1,29 @@
+{
+  "name": "invernadero-inteligente",
+  "version": "1.0.0",
+  "description": "Sistema de información web (MVC) para monitorear sensores y controlar actuadores emulados de un invernadero inteligente.",
+  "main": "server.js",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "build:css": "tailwindcss -i ./public/css/input.css -o ./public/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./public/css/input.css -o ./public/css/styles.css --watch",
+    "db:init": "node database/init.js",
+    "start": "npm run build:css && node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test --test-concurrency=1 tests/"
+  },
+  "dependencies": {
+    "chart.js": "~4.4.1",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

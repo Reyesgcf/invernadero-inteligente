@@ -1,0 +1,35 @@
+<%- include('partials/head') %>
+<%- include('partials/encabezado') %>
+
+<main class="mx-auto w-full max-w-7xl flex-1 space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+  <div class="min-w-0">
+    <h1 class="text-2xl font-bold text-slate-900">Hojas de datos</h1>
+    <p class="mt-1 text-sm text-slate-500">Especificaciones (software) de cada sensor y actuador emulado: unidades, límites, valores nominales y estados.</p>
+  </div>
+
+  <section aria-labelledby="titulo-hd-sensores">
+    <h2 id="titulo-hd-sensores" class="titulo-seccion mb-3">Sensores</h2>
+    <div id="hojas-sensores" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <p class="text-sm text-slate-400">Cargando…</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-hd-actuadores">
+    <h2 id="titulo-hd-actuadores" class="titulo-seccion mb-3">Actuadores</h2>
+    <div id="hojas-actuadores" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <p class="text-sm text-slate-400">Cargando…</p>
+    </div>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="titulo-estados">
+    <h2 id="titulo-estados" class="titulo-seccion">Criterio de estados de un sensor</h2>
+    <div class="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-lg bg-emerald-50 p-3 ring-1 ring-emerald-200"><p class="font-semibold text-emerald-800">OK</p><p class="mt-1 text-emerald-900/80">Valor dentro del rango normal.</p></div>
+      <div class="rounded-lg bg-amber-50 p-3 ring-1 ring-amber-200"><p class="font-semibold text-amber-800">Alerta</p><p class="mt-1 text-amber-900/80">Fuera de lo normal pero dentro de los límites de alerta.</p></div>
+      <div class="rounded-lg bg-red-50 p-3 ring-1 ring-red-200"><p class="font-semibold text-red-800">Fuera de rango</p><p class="mt-1 text-red-900/80">Más allá de los límites de alerta: condición crítica.</p></div>
+      <div class="rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200"><p class="font-semibold text-slate-700">Sin señal</p><p class="mt-1 text-slate-600">El sensor no responde (desconexión).</p></div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/pie') %>

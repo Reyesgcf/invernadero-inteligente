@@ -1,0 +1,74 @@
+<%- include('partials/head') %>
+<%- include('partials/encabezado') %>
+
+<main class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+  <div class="min-w-0">
+    <h1 class="text-2xl font-bold text-slate-900">Historial de lecturas</h1>
+    <p class="mt-1 text-sm text-slate-500">Lecturas almacenadas en la base de datos (timestamp, valor y estado de cada sensor).</p>
+  </div>
+
+  <!-- Filtros -->
+  <section class="tarjeta flex flex-wrap items-end gap-4" aria-label="Filtros">
+    <label class="flex min-w-0 flex-col gap-1 text-sm text-slate-600">
+      <span>Sensor</span>
+      <select id="filtro-sensor" class="campo-select w-56"></select>
+    </label>
+    <label class="flex flex-col gap-1 text-sm text-slate-600">
+      <span>Número de lecturas</span>
+      <select id="filtro-limite" class="campo-select w-40">
+        <option value="60">60 (≈ 2 min)</option>
+        <option value="150" selected>150 (≈ 5 min)</option>
+        <option value="300">300 (≈ 10 min)</option>
+        <option value="900">900 (≈ 30 min)</option>
+      </select>
+    </label>
+    <label class="flex items-center gap-2 pb-2 text-sm text-slate-600">
+      <input id="filtro-auto" type="checkbox" class="h-4 w-4 accent-emerald-600" checked>
+      <span>Actualización automática</span>
+    </label>
+    <div class="ml-auto flex gap-2">
+      <button id="boton-actualizar" type="button" class="boton-secundario">Actualizar</button>
+      <button id="boton-csv" type="button" class="boton-primario">Descargar CSV</button>
+    </div>
+  </section>
+
+  <!-- Estadísticas -->
+  <section aria-label="Estadísticas" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="tarjeta"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Mínimo</p><p id="est-minimo" class="mt-1 truncate text-2xl font-bold tabular-nums text-slate-900">—</p></div>
+    <div class="tarjeta"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Máximo</p><p id="est-maximo" class="mt-1 truncate text-2xl font-bold tabular-nums text-slate-900">—</p></div>
+    <div class="tarjeta"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Promedio</p><p id="est-promedio" class="mt-1 truncate text-2xl font-bold tabular-nums text-slate-900">—</p></div>
+    <div class="tarjeta"><p class="text-xs font-medium uppercase tracking-wide text-slate-500">Fuera de lo normal</p><p id="est-fuera" class="mt-1 truncate text-2xl font-bold tabular-nums text-slate-900">—</p></div>
+  </section>
+
+  <!-- Gráfica -->
+  <section class="tarjeta">
+    <h2 id="titulo-grafica" class="titulo-seccion">Gráfica</h2>
+    <div class="relative mt-4 h-80">
+      <canvas id="grafica-historial" role="img" aria-label="Gráfica del historial del sensor"></canvas>
+    </div>
+  </section>
+
+  <!-- Tabla -->
+  <section class="min-w-0 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+    <div class="flex items-center justify-between gap-3 px-5 pt-5">
+      <h2 class="titulo-seccion">Registros</h2>
+      <span id="total-registros" class="text-sm text-slate-500"></span>
+    </div>
+    <div class="mt-4 max-h-[28rem] overflow-auto border-t border-slate-100">
+      <table class="w-full min-w-[480px] text-left text-sm">
+        <thead class="sticky top-0 bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+          <tr>
+            <th scope="col" class="px-5 py-3 font-semibold">Fecha y hora</th>
+            <th scope="col" class="px-5 py-3 text-right font-semibold">Valor</th>
+            <th scope="col" class="px-5 py-3 font-semibold">Estado</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-lecturas" class="divide-y divide-slate-100">
+          <tr><td colspan="3" class="px-5 py-6 text-center text-slate-400">Cargando…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/pie') %>

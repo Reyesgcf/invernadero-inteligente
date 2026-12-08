@@ -1,0 +1,25 @@
+# Servicio systemd del sistema Invernadero Inteligente (Raspberry Pi 4).
+# Lo instala deploy/raspberry/instalar.sh, que reemplaza __USUARIO__,
+# __DIR__ y __NODE__ por los valores reales.
+#
+#   sudo systemctl status invernadero     estado del servidor
+#   sudo systemctl restart invernadero    reiniciar
+#   sudo systemctl stop invernadero       detener
+#   journalctl -u invernadero -f          ver los mensajes en vivo
+
+[Unit]
+Description=Invernadero Inteligente (Node.js + Express)
+After=network-online.target mariadb.service
+Wants=network-online.target mariadb.service
+
+[Service]
+Type=simple
+User=__USUARIO__
+WorkingDirectory=__DIR__
+ExecStart=__NODE__ server.js
+Environment=NODE_ENV=production
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

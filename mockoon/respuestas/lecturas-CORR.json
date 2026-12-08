@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "datos": {
+    "sensor": {
+      "clave": "CORR", "nombre": "Corriente total", "magnitud": "Corriente DC", "unidad": "A",
+      "modeloReferencia": "ACS712-5A",
+      "rango": { "min": 0, "max": 5 },
+      "normal": { "min": 0, "max": 2.5 },
+      "alerta": { "min": 0, "max": 3 },
+      "decimales": 2
+    },
+    "lecturas": [
+      {{#repeat 60 comma=true}}
+      { "valor": {{toFixed (float 0.4 2.2) 2}}, "estado": "OK", "fecha": "{{dateTimeShift seconds=(multiply (subtract @index 59) 2)}}" }
+      {{/repeat}}
+    ],
+    "estadisticas": { "minutos": 60, "minimo": 0.4, "maximo": 2.2, "promedio": null, "total": 60, "fueraDeNormal": 0 }
+  }
+}

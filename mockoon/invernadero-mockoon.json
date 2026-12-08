@@ -1,0 +1,552 @@
+{
+  "uuid": "f1aa7580-1db4-4958-abbe-e8b53b9fe544",
+  "lastMigration": 33,
+  "name": "Invernadero Inteligente - API emulada (Etapa 2)",
+  "endpointPrefix": "api",
+  "latency": 150,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "29dd3f13-2dbf-4807-9f94-5d70c90c62cc",
+      "type": "http",
+      "documentation": "Estado completo del sistema (poleo del panel)",
+      "method": "get",
+      "endpoint": "estado",
+      "responses": [
+        {
+          "uuid": "be4277a9-f726-4ab8-856c-6a3299d8e6ec",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/estado.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "3bbbcca4-2584-489f-bb18-432583b6d7ae",
+      "type": "http",
+      "documentation": "Comprobacion del servidor",
+      "method": "get",
+      "endpoint": "salud",
+      "responses": [
+        {
+          "uuid": "ece30bad-0c3d-4e2f-b4b7-7d5d3e6b05c5",
+          "body": "{\"ok\":true,\"datos\":{\"servidor\":\"activo (Mockoon)\",\"simulador\":true,\"fecha\":\"{{now}}\"}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "159ecc55-bc8c-4a01-b67c-eca0fdf4ebec",
+      "type": "http",
+      "documentation": "Sensores con su ultima lectura",
+      "method": "get",
+      "endpoint": "sensores",
+      "responses": [
+        {
+          "uuid": "2ff29591-eeab-42d1-a7c4-cdd4acd4cce9",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/sensores.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "7315ba4d-a27a-4385-8a4d-2010922406c0",
+      "type": "http",
+      "documentation": "Historico de lecturas de un sensor",
+      "method": "get",
+      "endpoint": "sensores/:clave/lecturas",
+      "responses": [
+        {
+          "uuid": "ae7a641e-dd71-4c0c-827b-6b0858abbd96",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Lecturas TEMP",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/lecturas-TEMP.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "clave",
+              "value": "TEMP",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "9a9fa5e8-4213-4436-b7cc-aa5c80c029f8",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Lecturas HUM",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/lecturas-HUM.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "clave",
+              "value": "HUM",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "9bcc2061-de2d-4845-8160-77e0fa2891ce",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Lecturas LUZ",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/lecturas-LUZ.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "clave",
+              "value": "LUZ",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "62aef397-8ac6-47d2-878f-54bddfd2502f",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Lecturas SUELO",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/lecturas-SUELO.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "clave",
+              "value": "SUELO",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "630f4bc9-a224-4e6a-91b4-02da351ff39c",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Lecturas VOLT",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/lecturas-VOLT.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "clave",
+              "value": "VOLT",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "be502575-6b9f-4d99-9f8d-de786b9f7078",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Lecturas CORR",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/lecturas-CORR.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "clave",
+              "value": "CORR",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "20ddb725-1a94-4291-94bb-c2d4f277eb3c",
+      "type": "http",
+      "documentation": "Lista de actuadores",
+      "method": "get",
+      "endpoint": "actuadores",
+      "responses": [
+        {
+          "uuid": "289943a6-4ebc-4a12-a5f9-0c34d4da0de4",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/actuadores.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "cf269daf-8ee6-427b-949d-5fe531d6fd50",
+      "type": "http",
+      "documentation": "Enviar comando a un actuador {accion, valor}",
+      "method": "post",
+      "endpoint": "actuadores/:clave/comando",
+      "responses": [
+        {
+          "uuid": "059b1179-315e-4d25-a43c-ba389dd9eefc",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/comando.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "9681e4ea-2a1b-4177-aa36-5402339f4b61",
+      "type": "http",
+      "documentation": "Lista de eventos",
+      "method": "get",
+      "endpoint": "eventos",
+      "responses": [
+        {
+          "uuid": "81c3f248-0bc0-420d-aa7a-d25de6326688",
+          "body": "",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "bodyType": "FILE",
+          "filePath": "respuestas/eventos.json",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "aebf121e-71e0-4ffb-a07a-c77d3bf48bff",
+      "type": "http",
+      "documentation": "Marcar todos los eventos como atendidos",
+      "method": "patch",
+      "endpoint": "eventos/atender-todos",
+      "responses": [
+        {
+          "uuid": "41d08628-9edb-437b-a199-af3d9f64a154",
+          "body": "{\"ok\":true,\"datos\":{\"atendidos\":2}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "e38c9f52-f834-47ef-b240-102f120e574f",
+      "type": "http",
+      "documentation": "Marcar un evento como atendido",
+      "method": "patch",
+      "endpoint": "eventos/:id/atender",
+      "responses": [
+        {
+          "uuid": "69589340-6f09-4f25-959d-fd3d3d35928d",
+          "body": "{\"ok\":true,\"datos\":{\"id\":{{urlParam 'id'}},\"atendido\":true}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "OK",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "41c5c331-39d1-48ee-bc4e-0e2becf6bb70",
+      "type": "http",
+      "documentation": "Inyectar falla (en Mockoon solo responde, no altera datos)",
+      "method": "post",
+      "endpoint": "simulacion/falla",
+      "responses": [
+        {
+          "uuid": "3073dcee-7503-499a-9154-cbb33caa7ce0",
+          "body": "{\"ok\":true,\"datos\":{\"tipo\":\"{{body 'tipo' ''}}\",\"mensaje\":\"Falla {{body 'tipo' ''}} recibida por el servidor emulado (Mockoon).\"}}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Aceptado",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": true,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "29dd3f13-2dbf-4807-9f94-5d70c90c62cc"
+    },
+    {
+      "type": "route",
+      "uuid": "3bbbcca4-2584-489f-bb18-432583b6d7ae"
+    },
+    {
+      "type": "route",
+      "uuid": "159ecc55-bc8c-4a01-b67c-eca0fdf4ebec"
+    },
+    {
+      "type": "route",
+      "uuid": "7315ba4d-a27a-4385-8a4d-2010922406c0"
+    },
+    {
+      "type": "route",
+      "uuid": "20ddb725-1a94-4291-94bb-c2d4f277eb3c"
+    },
+    {
+      "type": "route",
+      "uuid": "cf269daf-8ee6-427b-949d-5fe531d6fd50"
+    },
+    {
+      "type": "route",
+      "uuid": "9681e4ea-2a1b-4177-aa36-5402339f4b61"
+    },
+    {
+      "type": "route",
+      "uuid": "aebf121e-71e0-4ffb-a07a-c77d3bf48bff"
+    },
+    {
+      "type": "route",
+      "uuid": "e38c9f52-f834-47ef-b240-102f120e574f"
+    },
+    {
+      "type": "route",
+      "uuid": "41c5c331-39d1-48ee-bc4e-0e2becf6bb70"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json; charset=utf-8"
+    },
+    {
+      "key": "Access-Control-Allow-Origin",
+      "value": "*"
+    },
+    {
+      "key": "Access-Control-Allow-Methods",
+      "value": "GET,POST,PUT,PATCH,DELETE,HEAD,OPTIONS"
+    },
+    {
+      "key": "Access-Control-Allow-Headers",
+      "value": "Content-Type, Origin, Accept, Authorization, Content-Length, X-Requested-With"
+    }
+  ],
+  "proxyReqHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "proxyResHeaders": [
+    {
+      "key": "",
+      "value": ""
+    }
+  ],
+  "data": [],
+  "callbacks": []
+}

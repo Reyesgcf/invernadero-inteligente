@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "datos": {
+    "sensor": {
+      "clave": "SUELO", "nombre": "Humedad del suelo", "magnitud": "Humedad volumétrica", "unidad": "%",
+      "modeloReferencia": "Capacitivo v1.2",
+      "rango": { "min": 0, "max": 100 },
+      "normal": { "min": 40, "max": 70 },
+      "alerta": { "min": 25, "max": 85 },
+      "decimales": 1
+    },
+    "lecturas": [
+      {{#repeat 60 comma=true}}
+      { "valor": {{toFixed (float 42 65) 1}}, "estado": "OK", "fecha": "{{dateTimeShift seconds=(multiply (subtract @index 59) 2)}}" }
+      {{/repeat}}
+    ],
+    "estadisticas": { "minutos": 60, "minimo": 42, "maximo": 65, "promedio": null, "total": 60, "fueraDeNormal": 0 }
+  }
+}

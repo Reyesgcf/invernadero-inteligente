@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "datos": {
+    "sensor": {
+      "clave": "TEMP", "nombre": "Temperatura ambiente", "magnitud": "Temperatura", "unidad": "°C",
+      "modeloReferencia": "DHT22 (AM2302)",
+      "rango": { "min": -40, "max": 80 },
+      "normal": { "min": 18, "max": 28 },
+      "alerta": { "min": 12, "max": 35 },
+      "decimales": 1
+    },
+    "lecturas": [
+      {{#repeat 60 comma=true}}
+      { "valor": {{toFixed (float 20 29) 1}}, "estado": "OK", "fecha": "{{dateTimeShift seconds=(multiply (subtract @index 59) 2)}}" }
+      {{/repeat}}
+    ],
+    "estadisticas": { "minutos": 60, "minimo": 20, "maximo": 29, "promedio": null, "total": 60, "fueraDeNormal": 0 }
+  }
+}

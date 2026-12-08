@@ -1,0 +1,49 @@
+<%
+  const enlaces = [
+    { href: '/', id: 'panel', texto: 'Panel' },
+    { href: '/historial', id: 'historial', texto: 'Historial' },
+    { href: '/eventos', id: 'eventos', texto: 'Eventos' },
+    { href: '/dispositivos', id: 'dispositivos', texto: 'Hojas de datos' },
+  ];
+%>
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
+    <!-- Marca -->
+    <a href="/" class="flex min-w-0 flex-1 items-center gap-3 lg:flex-none">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-emerald-600 text-white" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+      </span>
+      <span class="min-w-0">
+        <span class="block truncate text-base font-bold leading-tight text-slate-900">Invernadero Inteligente</span>
+        <span class="block truncate text-xs text-slate-500">Sistemas de Información Web</span>
+      </span>
+    </a>
+
+    <!-- Navegación (en móvil pasa a una segunda línea) -->
+    <nav aria-label="Navegación principal" class="order-last w-full lg:order-none lg:w-auto lg:flex-1">
+      <ul class="flex gap-1 overflow-x-auto pb-1 lg:pb-0">
+        <% enlaces.forEach((e) => { const activo = e.id === pagina; %>
+          <li>
+            <a href="<%= e.href %>"
+               class="block whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium transition <%= activo ? 'bg-emerald-50 text-emerald-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' %>"
+               <%- activo ? 'aria-current="page"' : '' %>><%= e.texto %></a>
+          </li>
+        <% }) %>
+      </ul>
+    </nav>
+
+    <!-- Indicador de conexión con el servidor -->
+    <div class="flex shrink-0 items-center gap-2">
+      <% if (modoMockoon) { %>
+        <span class="insignia bg-violet-50 text-violet-700 ring-violet-600/20" title="Datos servidos por Mockoon (Etapa 2)">Mockoon</span>
+      <% } %>
+      <span id="indicador-conexion" class="insignia gap-2 bg-slate-100 text-slate-600 ring-slate-500/20" role="status" aria-live="polite">
+        <span data-punto class="h-2 w-2 rounded-full bg-slate-400"></span>
+        <span data-texto>Conectando…</span>
+      </span>
+    </div>
+  </div>
+</header>

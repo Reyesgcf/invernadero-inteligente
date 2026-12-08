@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "Invernadero Inteligente - API",
+    "description": "Pruebas de la API REST del sistema Invernadero Inteligente. Cambie la variable baseUrl a http://localhost:3001 para probar contra Mockoon (Etapa 2) o http://localhost:3000 para el servidor Express (Etapa 3).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Sistema",
+      "item": [
+        { "name": "Estado completo", "request": { "method": "GET", "url": "{{baseUrl}}/api/estado" } },
+        { "name": "Salud del servidor", "request": { "method": "GET", "url": "{{baseUrl}}/api/salud" } },
+        {
+          "name": "Inyectar falla (sobrecarga)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"tipo\": \"SOBRECARGA\"\n}" },
+            "url": "{{baseUrl}}/api/simulacion/falla"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sensores",
+      "item": [
+        { "name": "Listar sensores", "request": { "method": "GET", "url": "{{baseUrl}}/api/sensores" } },
+        { "name": "Obtener sensor TEMP", "request": { "method": "GET", "url": "{{baseUrl}}/api/sensores/TEMP" } },
+        { "name": "Lecturas de TEMP (60)", "request": { "method": "GET", "url": "{{baseUrl}}/api/sensores/TEMP/lecturas?limite=60&minutos=60" } }
+      ]
+    },
+    {
+      "name": "Actuadores",
+      "item": [
+        { "name": "Listar actuadores", "request": { "method": "GET", "url": "{{baseUrl}}/api/actuadores" } },
+        { "name": "Obtener BOMBA", "request": { "method": "GET", "url": "{{baseUrl}}/api/actuadores/BOMBA" } },
+        {
+          "name": "LED: modo manual",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"accion\": \"MODO\",\n  \"valor\": \"MANUAL\"\n}" },
+            "url": "{{baseUrl}}/api/actuadores/LED/comando"
+          }
+        },
+        {
+          "name": "LED: encender",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"accion\": \"ENCENDER\"\n}" },
+            "url": "{{baseUrl}}/api/actuadores/LED/comando"
+          }
+        },
+        {
+          "name": "LED: nivel 60 %",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"accion\": \"NIVEL\",\n  \"valor\": 60\n}" },
+            "url": "{{baseUrl}}/api/actuadores/LED/comando"
+          }
+        },
+        {
+          "name": "LED: apagar",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"accion\": \"APAGAR\"\n}" },
+            "url": "{{baseUrl}}/api/actuadores/LED/comando"
+          }
+        },
+        {
+          "name": "VENT: actualizar estado (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"modo\": \"MANUAL\",\n  \"nivel\": 80\n}" },
+            "url": "{{baseUrl}}/api/actuadores/VENT"
+          }
+        },
+        {
+          "name": "Error esperado: acción inválida (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"accion\": \"VOLAR\"\n}" },
+            "url": "{{baseUrl}}/api/actuadores/LED/comando"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eventos",
+      "item": [
+        { "name": "Listar eventos", "request": { "method": "GET", "url": "{{baseUrl}}/api/eventos?limite=20" } },
+        { "name": "Eventos pendientes", "request": { "method": "GET", "url": "{{baseUrl}}/api/eventos?pendientes=1" } },
+        { "name": "Atender evento 1", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/eventos/1/atender" } },
+        { "name": "Atender todos", "request": { "method": "PATCH", "url": "{{baseUrl}}/api/eventos/atender-todos" } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "datos": {
+    "pendientes": 2,
+    "eventos": [
+      { "id": 4, "tipo": "SOBRECARGA", "severidad": "CRITICO", "mensaje": "Sobrecarga: 3.42 A (límite 3 A). La protección desconectó \"Bomba de riego\".", "valor": 3.42, "atendido": false, "atendidoEn": null, "fecha": "{{dateTimeShift minutes=-1}}", "sensor": { "clave": "CORR", "nombre": "Corriente total" }, "actuador": { "clave": "BOMBA", "nombre": "Bomba de riego" } },
+      { "id": 3, "tipo": "DESCONEXION", "severidad": "ADVERTENCIA", "mensaje": "Humedad del suelo sin señal: posible cable desconectado.", "valor": null, "atendido": false, "atendidoEn": null, "fecha": "{{dateTimeShift minutes=-2}}", "sensor": { "clave": "SUELO", "nombre": "Humedad del suelo" }, "actuador": null },
+      { "id": 2, "tipo": "ALERTA", "severidad": "ADVERTENCIA", "mensaje": "Temperatura ambiente en alerta: 29.4 °C (normal 18–28 °C).", "valor": 29.4, "atendido": true, "atendidoEn": "{{dateTimeShift minutes=-2}}", "fecha": "{{dateTimeShift minutes=-3}}", "sensor": { "clave": "TEMP", "nombre": "Temperatura ambiente" }, "actuador": null },
+      { "id": 1, "tipo": "INFO", "severidad": "INFO", "mensaje": "Servidor emulado con Mockoon (Etapa 2).", "valor": null, "atendido": true, "atendidoEn": null, "fecha": "{{dateTimeShift minutes=-10}}", "sensor": null, "actuador": null }
+    ]
+  }
+}

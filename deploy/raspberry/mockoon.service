@@ -1,0 +1,24 @@
+# Servicio systemd de Mockoon CLI (Etapa 2: API emulada en el puerto 3001).
+# Lo instala sd/primer-arranque.sh (o a mano, ver README), que reemplaza
+# __USUARIO__, __DIR__ y __MOCKOON__ por los valores reales.
+#
+#   sudo systemctl status mockoon      estado
+#   sudo systemctl stop mockoon        detener
+#   sudo systemctl disable mockoon     no arrancarlo al encender
+#   journalctl -u mockoon -f           ver las peticiones en vivo
+
+[Unit]
+Description=Mockoon CLI - API emulada del Invernadero (Etapa 2)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USUARIO__
+WorkingDirectory=__DIR__/mockoon
+ExecStart=__MOCKOON__ start --data __DIR__/mockoon/invernadero-mockoon.json --port 3001
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

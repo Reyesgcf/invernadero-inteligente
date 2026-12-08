@@ -1,0 +1,622 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1310" viewBox="0 0 1800 1310" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+<rect width="1800" height="1310" fill="#ffffff"/>
+<text x="28" y="42" font-size="26" fill="#111827" font-weight="700">Invernadero Inteligente · Conexiones del hardware a la Raspberry Pi 4</text>
+<text x="28" y="66" font-size="13" fill="#4b5563">Mismos dispositivos que el panel web: TEMP, HUM, LUZ, SUELO, VOLT, CORR (sensores) · BOMBA, VENT, LED, ALARMA (actuadores). Numeración: GPIO = BCM; "pin" = número físico.</text>
+<polyline points="1250,26 1276,26" fill="none" stroke="#ea580c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1282" y="30" font-size="12" fill="#111827">3.3 V</text>
+<polyline points="1385,26 1411,26" fill="none" stroke="#dc2626" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1417" y="30" font-size="12" fill="#111827">5 V</text>
+<polyline points="1520,26 1546,26" fill="none" stroke="#9d174d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1552" y="30" font-size="12" fill="#111827">+12 V</text>
+<polyline points="1655,26 1681,26" fill="none" stroke="#111827" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1687" y="30" font-size="12" fill="#111827">GND</text>
+<polyline points="1250,50 1276,50" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1282" y="54" font-size="12" fill="#111827">I2C SDA</text>
+<polyline points="1385,50 1411,50" fill="none" stroke="#ca8a04" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1417" y="54" font-size="12" fill="#111827">I2C SCL</text>
+<polyline points="1520,50 1546,50" fill="none" stroke="#16a34a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1552" y="54" font-size="12" fill="#111827">GPIO / PWM</text>
+<polyline points="1655,50 1681,50" fill="none" stroke="#7c3aed" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1687" y="54" font-size="12" fill="#111827">Analógica</text>
+<rect x="16" y="88" width="640" height="760" rx="12" fill="#f8fafc" stroke="#d1d5db" stroke-width="1"/>
+<text x="34" y="114" font-size="15" fill="#4b5563" font-weight="700">SENSORES  (lógica de 3.3 V)</text>
+<rect x="668" y="88" width="476" height="760" rx="12" fill="#f8fafc" stroke="#d1d5db" stroke-width="1"/>
+<text x="686" y="114" font-size="15" fill="#4b5563" font-weight="700">RASPBERRY PI 4 · conector GPIO de 40 pines</text>
+<rect x="1156" y="88" width="628" height="760" rx="12" fill="#f8fafc" stroke="#d1d5db" stroke-width="1"/>
+<text x="1174" y="114" font-size="15" fill="#4b5563" font-weight="700">ACTUADORES  (12 V, controlados desde los GPIO)</text>
+<rect x="30" y="128" width="300" height="154" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="42" y="150" font-size="14" fill="#111827" font-weight="700">DHT22 (AM2302)</text>
+<text x="42" y="168" font-size="11" fill="#4b5563">TEMP y HUM · un hilo propio (no I2C)</text>
+<text x="42" y="192" font-size="11.5" fill="#111827" font-weight="600">1 VCC</text>
+<polyline points="98,188 122,188" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="188" r="3.5" fill="#ea580c"/>
+<text x="130" y="192" font-size="11.5" fill="#111827">3V3 (pin 1)</text>
+<text x="42" y="215" font-size="11.5" fill="#111827" font-weight="600">2 DATA</text>
+<polyline points="98,211 122,211" fill="none" stroke="#16a34a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="211" r="3.5" fill="#16a34a"/>
+<text x="130" y="215" font-size="11.5" fill="#111827">GPIO4 (pin 7) + 10 kΩ a 3V3</text>
+<text x="42" y="238" font-size="11.5" fill="#111827" font-weight="600">3 NC</text>
+<polyline points="98,234 122,234" fill="none" stroke="#9ca3af" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="234" r="3.5" fill="#9ca3af"/>
+<text x="130" y="238" font-size="11.5" fill="#111827">sin conexión</text>
+<text x="42" y="261" font-size="11.5" fill="#111827" font-weight="600">4 GND</text>
+<polyline points="98,257 122,257" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="257" r="3.5" fill="#111827"/>
+<text x="130" y="261" font-size="11.5" fill="#111827">GND (pin 9)</text>
+<rect x="30" y="292" width="300" height="200" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="42" y="314" font-size="14" fill="#111827" font-weight="700">INA219 (módulo, shunt 0.1 Ω)</text>
+<text x="42" y="332" font-size="11" fill="#4b5563">VOLT del bus de 12 V · I2C 0x40</text>
+<text x="42" y="356" font-size="11.5" fill="#111827" font-weight="600">VCC</text>
+<polyline points="98,352 122,352" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="352" r="3.5" fill="#ea580c"/>
+<text x="130" y="356" font-size="11.5" fill="#111827">3V3 (pin 17)</text>
+<text x="42" y="379" font-size="11.5" fill="#111827" font-weight="600">GND</text>
+<polyline points="98,375 122,375" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="375" r="3.5" fill="#111827"/>
+<text x="130" y="379" font-size="11.5" fill="#111827">GND</text>
+<text x="42" y="402" font-size="11.5" fill="#111827" font-weight="600">SCL</text>
+<polyline points="98,398 122,398" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="398" r="3.5" fill="#ca8a04"/>
+<text x="130" y="402" font-size="11.5" fill="#111827">GPIO3 · SCL (pin 5)</text>
+<text x="42" y="425" font-size="11.5" fill="#111827" font-weight="600">SDA</text>
+<polyline points="98,421 122,421" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="421" r="3.5" fill="#2563eb"/>
+<text x="130" y="425" font-size="11.5" fill="#111827">GPIO2 · SDA (pin 3)</text>
+<text x="42" y="448" font-size="11.5" fill="#111827" font-weight="600">VIN+</text>
+<polyline points="98,444 122,444" fill="none" stroke="#9d174d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="444" r="3.5" fill="#9d174d"/>
+<text x="130" y="448" font-size="11.5" fill="#111827">IP− del ACS712 (12 V)</text>
+<text x="42" y="471" font-size="11.5" fill="#111827" font-weight="600">VIN−</text>
+<polyline points="98,467 122,467" fill="none" stroke="#9d174d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="467" r="3.5" fill="#9d174d"/>
+<text x="130" y="471" font-size="11.5" fill="#111827">+12 V BUS de actuadores</text>
+<rect x="30" y="502" width="300" height="131" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="42" y="524" font-size="14" fill="#111827" font-weight="700">Humedad del suelo capacitivo v1.2</text>
+<text x="42" y="542" font-size="11" fill="#4b5563">SUELO · salida analógica → ADS1115</text>
+<text x="42" y="566" font-size="11.5" fill="#111827" font-weight="600">VCC</text>
+<polyline points="98,562 122,562" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="562" r="3.5" fill="#ea580c"/>
+<text x="130" y="566" font-size="11.5" fill="#111827">3V3</text>
+<text x="42" y="589" font-size="11.5" fill="#111827" font-weight="600">GND</text>
+<polyline points="98,585 122,585" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="585" r="3.5" fill="#111827"/>
+<text x="130" y="589" font-size="11.5" fill="#111827">GND</text>
+<text x="42" y="612" font-size="11.5" fill="#111827" font-weight="600">AOUT</text>
+<polyline points="98,608 122,608" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="122" cy="608" r="3.5" fill="#7c3aed"/>
+<text x="130" y="612" font-size="11.5" fill="#111827">ADS1115 A0</text>
+<rect x="344" y="128" width="300" height="177" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="356" y="150" font-size="14" fill="#111827" font-weight="700">BH1750 (módulo GY-302)</text>
+<text x="356" y="168" font-size="11" fill="#4b5563">LUZ (iluminancia) · I2C 0x23</text>
+<text x="356" y="192" font-size="11.5" fill="#111827" font-weight="600">VCC</text>
+<polyline points="412,188 436,188" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="188" r="3.5" fill="#ea580c"/>
+<text x="444" y="192" font-size="11.5" fill="#111827">3V3 (pin 17)</text>
+<text x="356" y="215" font-size="11.5" fill="#111827" font-weight="600">GND</text>
+<polyline points="412,211 436,211" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="211" r="3.5" fill="#111827"/>
+<text x="444" y="215" font-size="11.5" fill="#111827">GND</text>
+<text x="356" y="238" font-size="11.5" fill="#111827" font-weight="600">SCL</text>
+<polyline points="412,234 436,234" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="234" r="3.5" fill="#ca8a04"/>
+<text x="444" y="238" font-size="11.5" fill="#111827">GPIO3 · SCL (pin 5)</text>
+<text x="356" y="261" font-size="11.5" fill="#111827" font-weight="600">SDA</text>
+<polyline points="412,257 436,257" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="257" r="3.5" fill="#2563eb"/>
+<text x="444" y="261" font-size="11.5" fill="#111827">GPIO2 · SDA (pin 3)</text>
+<text x="356" y="284" font-size="11.5" fill="#111827" font-weight="600">ADDR</text>
+<polyline points="412,280 436,280" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="280" r="3.5" fill="#111827"/>
+<text x="444" y="284" font-size="11.5" fill="#111827">GND → dirección 0x23</text>
+<rect x="344" y="315" width="300" height="223" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="356" y="337" font-size="14" fill="#111827" font-weight="700">ADS1115 (ADC 16 bits, 4 canales)</text>
+<text x="356" y="355" font-size="11" fill="#4b5563">La Pi no tiene ADC · I2C 0x48</text>
+<text x="356" y="379" font-size="11.5" fill="#111827" font-weight="600">VDD</text>
+<polyline points="412,375 436,375" fill="none" stroke="#ea580c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="375" r="3.5" fill="#ea580c"/>
+<text x="444" y="379" font-size="11.5" fill="#111827">3V3 (entradas ≤ 3.3 V)</text>
+<text x="356" y="402" font-size="11.5" fill="#111827" font-weight="600">GND</text>
+<polyline points="412,398 436,398" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="398" r="3.5" fill="#111827"/>
+<text x="444" y="402" font-size="11.5" fill="#111827">GND</text>
+<text x="356" y="425" font-size="11.5" fill="#111827" font-weight="600">SCL</text>
+<polyline points="412,421 436,421" fill="none" stroke="#ca8a04" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="421" r="3.5" fill="#ca8a04"/>
+<text x="444" y="425" font-size="11.5" fill="#111827">GPIO3 · SCL (pin 5)</text>
+<text x="356" y="448" font-size="11.5" fill="#111827" font-weight="600">SDA</text>
+<polyline points="412,444 436,444" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="444" r="3.5" fill="#2563eb"/>
+<text x="444" y="448" font-size="11.5" fill="#111827">GPIO2 · SDA (pin 3)</text>
+<text x="356" y="471" font-size="11.5" fill="#111827" font-weight="600">ADDR</text>
+<polyline points="412,467 436,467" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="467" r="3.5" fill="#111827"/>
+<text x="444" y="471" font-size="11.5" fill="#111827">GND → dirección 0x48</text>
+<text x="356" y="494" font-size="11.5" fill="#111827" font-weight="600">A0</text>
+<polyline points="412,490 436,490" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="490" r="3.5" fill="#7c3aed"/>
+<text x="444" y="494" font-size="11.5" fill="#111827">AOUT sensor de suelo</text>
+<text x="356" y="517" font-size="11.5" fill="#111827" font-weight="600">A1</text>
+<polyline points="412,513 436,513" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="513" r="3.5" fill="#7c3aed"/>
+<text x="444" y="517" font-size="11.5" fill="#111827">ACS712 OUT por divisor</text>
+<rect x="344" y="548" width="300" height="177" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="356" y="570" font-size="14" fill="#111827" font-weight="700">ACS712-5A (efecto Hall)</text>
+<text x="356" y="588" font-size="11" fill="#4b5563">CORR total · 185 mV/A, 2.5 V en 0 A</text>
+<text x="356" y="612" font-size="11.5" fill="#111827" font-weight="600">VCC</text>
+<polyline points="412,608 436,608" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="608" r="3.5" fill="#dc2626"/>
+<text x="444" y="612" font-size="11.5" fill="#111827">5V (pin 2)</text>
+<text x="356" y="635" font-size="11.5" fill="#111827" font-weight="600">GND</text>
+<polyline points="412,631 436,631" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="631" r="3.5" fill="#111827"/>
+<text x="444" y="635" font-size="11.5" fill="#111827">GND</text>
+<text x="356" y="658" font-size="11.5" fill="#111827" font-weight="600">OUT</text>
+<polyline points="412,654 436,654" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="654" r="3.5" fill="#7c3aed"/>
+<text x="444" y="658" font-size="11.5" fill="#111827">10 kΩ → A1 ; 20 kΩ a GND</text>
+<text x="356" y="681" font-size="11.5" fill="#111827" font-weight="600">IP+</text>
+<polyline points="412,677 436,677" fill="none" stroke="#9d174d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="677" r="3.5" fill="#9d174d"/>
+<text x="444" y="681" font-size="11.5" fill="#111827">fusible ← +12 V fuente</text>
+<text x="356" y="704" font-size="11.5" fill="#111827" font-weight="600">IP−</text>
+<polyline points="412,700 436,700" fill="none" stroke="#9d174d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="436" cy="700" r="3.5" fill="#9d174d"/>
+<text x="444" y="704" font-size="11.5" fill="#111827">VIN+ del INA219</text>
+<rect x="866" y="138" width="80" height="652" rx="6" fill="#1f2937" stroke="none" stroke-width="1"/>
+<rect x="878" y="150" width="20" height="20" rx="2" fill="#ea580c" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="164" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<text x="856" y="159" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">3V3</text>
+<text x="856" y="172" font-size="10" fill="#ea580c" text-anchor="end">DHT22, suelo</text>
+<rect x="914" y="150" width="20" height="20" rx="10" fill="#dc2626" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="164" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+<text x="956" y="159" font-size="11.5" fill="#111827" text-anchor="start" font-weight="700">5V</text>
+<text x="956" y="172" font-size="10" fill="#dc2626" text-anchor="start">ACS712, bobina relevador</text>
+<rect x="878" y="182" width="20" height="20" rx="10" fill="#2563eb" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="196" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<text x="856" y="191" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">GPIO2 · SDA</text>
+<text x="856" y="204" font-size="10" fill="#2563eb" text-anchor="end">BH1750 · INA219 · ADS1115</text>
+<rect x="914" y="182" width="20" height="20" rx="10" fill="#dc2626" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="196" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<text x="956" y="191" font-size="11.5" fill="#111827" text-anchor="start" font-weight="700">5V</text>
+<text x="956" y="204" font-size="10" fill="#dc2626" text-anchor="start">(5 V libre)</text>
+<rect x="878" y="214" width="20" height="20" rx="10" fill="#ca8a04" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="228" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">5</text>
+<text x="856" y="223" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">GPIO3 · SCL</text>
+<text x="856" y="236" font-size="10" fill="#ca8a04" text-anchor="end">BH1750 · INA219 · ADS1115</text>
+<rect x="914" y="214" width="20" height="20" rx="10" fill="#111827" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="228" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">6</text>
+<text x="956" y="223" font-size="11.5" fill="#111827" text-anchor="start" font-weight="700">GND</text>
+<text x="956" y="236" font-size="10" fill="#4b5563" text-anchor="start">GND común (sensores)</text>
+<rect x="878" y="246" width="20" height="20" rx="10" fill="#16a34a" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="260" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">7</text>
+<text x="856" y="255" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">GPIO4</text>
+<text x="856" y="268" font-size="10" fill="#16a34a" text-anchor="end">DHT22 DATA</text>
+<rect x="914" y="246" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="260" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">8</text>
+<text x="956" y="260" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO14 · TXD</text>
+<rect x="878" y="278" width="20" height="20" rx="10" fill="#111827" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="292" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">9</text>
+<text x="856" y="287" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">GND</text>
+<text x="856" y="300" font-size="10" fill="#4b5563" text-anchor="end">GND DHT22</text>
+<rect x="914" y="278" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="292" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">10</text>
+<text x="956" y="292" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO15 · RXD</text>
+<rect x="878" y="310" width="20" height="20" rx="10" fill="#16a34a" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="324" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">11</text>
+<text x="856" y="319" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">GPIO17</text>
+<text x="856" y="332" font-size="10" fill="#16a34a" text-anchor="end">BOMBA → relevador (2N2222)</text>
+<rect x="914" y="310" width="20" height="20" rx="10" fill="#16a34a" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="324" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">12</text>
+<text x="956" y="319" font-size="11.5" fill="#111827" text-anchor="start" font-weight="700">GPIO18 · PWM0</text>
+<text x="956" y="332" font-size="10" fill="#16a34a" text-anchor="start">VENT → IRLZ44N, PWM 25 kHz</text>
+<rect x="878" y="342" width="20" height="20" rx="10" fill="#16a34a" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="356" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">13</text>
+<text x="856" y="351" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">GPIO27</text>
+<text x="856" y="364" font-size="10" fill="#16a34a" text-anchor="end">ALARMA → 2N2222</text>
+<rect x="914" y="342" width="20" height="20" rx="10" fill="#111827" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="356" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">14</text>
+<text x="956" y="351" font-size="11.5" fill="#111827" text-anchor="start" font-weight="700">GND</text>
+<text x="956" y="364" font-size="10" fill="#4b5563" text-anchor="start">GND drivers</text>
+<rect x="878" y="374" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="388" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">15</text>
+<text x="856" y="388" font-size="11.5" fill="#9ca3af" text-anchor="end" font-weight="400">GPIO22</text>
+<rect x="914" y="374" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="388" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">16</text>
+<text x="956" y="388" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO23</text>
+<rect x="878" y="406" width="20" height="20" rx="10" fill="#ea580c" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="420" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">17</text>
+<text x="856" y="415" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">3V3</text>
+<text x="856" y="428" font-size="10" fill="#ea580c" text-anchor="end">BH1750, INA219, ADS1115</text>
+<rect x="914" y="406" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="420" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">18</text>
+<text x="956" y="420" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO24</text>
+<rect x="878" y="438" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="452" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">19</text>
+<text x="856" y="452" font-size="11.5" fill="#9ca3af" text-anchor="end" font-weight="400">GPIO10 · MOSI</text>
+<rect x="914" y="438" width="20" height="20" rx="10" fill="#111827" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="452" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">20</text>
+<text x="956" y="452" font-size="11.5" fill="#111827" text-anchor="start" font-weight="700">GND</text>
+<rect x="878" y="470" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="484" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">21</text>
+<text x="856" y="484" font-size="11.5" fill="#9ca3af" text-anchor="end" font-weight="400">GPIO9 · MISO</text>
+<rect x="914" y="470" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="484" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">22</text>
+<text x="956" y="484" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO25</text>
+<rect x="878" y="502" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="516" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">23</text>
+<text x="856" y="516" font-size="11.5" fill="#9ca3af" text-anchor="end" font-weight="400">GPIO11 · SCLK</text>
+<rect x="914" y="502" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="516" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">24</text>
+<text x="956" y="516" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO8 · CE0</text>
+<rect x="878" y="534" width="20" height="20" rx="10" fill="#111827" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="548" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">25</text>
+<text x="856" y="548" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">GND</text>
+<rect x="914" y="534" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="548" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">26</text>
+<text x="956" y="548" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO7 · CE1</text>
+<rect x="878" y="566" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="580" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">27</text>
+<text x="856" y="580" font-size="11.5" fill="#9ca3af" text-anchor="end" font-weight="400">ID_SD</text>
+<rect x="914" y="566" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="580" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">28</text>
+<text x="956" y="580" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">ID_SC</text>
+<rect x="878" y="598" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="612" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">29</text>
+<text x="856" y="612" font-size="11.5" fill="#9ca3af" text-anchor="end" font-weight="400">GPIO5</text>
+<rect x="914" y="598" width="20" height="20" rx="10" fill="#111827" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="612" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">30</text>
+<text x="956" y="612" font-size="11.5" fill="#111827" text-anchor="start" font-weight="700">GND</text>
+<rect x="878" y="630" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="644" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">31</text>
+<text x="856" y="644" font-size="11.5" fill="#9ca3af" text-anchor="end" font-weight="400">GPIO6</text>
+<rect x="914" y="630" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="644" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">32</text>
+<text x="956" y="644" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO12</text>
+<rect x="878" y="662" width="20" height="20" rx="10" fill="#16a34a" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="676" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">33</text>
+<text x="856" y="671" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">GPIO13 · PWM1</text>
+<text x="856" y="684" font-size="10" fill="#16a34a" text-anchor="end">LED → IRLZ44N, PWM 1 kHz</text>
+<rect x="914" y="662" width="20" height="20" rx="10" fill="#111827" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="676" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">34</text>
+<text x="956" y="671" font-size="11.5" fill="#111827" text-anchor="start" font-weight="700">GND</text>
+<text x="956" y="684" font-size="10" fill="#4b5563" text-anchor="start">GND común (− fuente 12 V)</text>
+<rect x="878" y="694" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="708" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">35</text>
+<text x="856" y="708" font-size="11.5" fill="#9ca3af" text-anchor="end" font-weight="400">GPIO19</text>
+<rect x="914" y="694" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="708" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">36</text>
+<text x="956" y="708" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO16</text>
+<rect x="878" y="726" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="740" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">37</text>
+<text x="856" y="740" font-size="11.5" fill="#9ca3af" text-anchor="end" font-weight="400">GPIO26</text>
+<rect x="914" y="726" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="740" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">38</text>
+<text x="956" y="740" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO20</text>
+<rect x="878" y="758" width="20" height="20" rx="10" fill="#111827" stroke="#9ca3af" stroke-width="1"/>
+<text x="888" y="772" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">39</text>
+<text x="856" y="772" font-size="11.5" fill="#111827" text-anchor="end" font-weight="700">GND</text>
+<rect x="914" y="758" width="20" height="20" rx="10" fill="#374151" stroke="#9ca3af" stroke-width="1"/>
+<text x="924" y="772" font-size="9.5" fill="#fff" text-anchor="middle" font-weight="700">40</text>
+<text x="956" y="772" font-size="11.5" fill="#9ca3af" text-anchor="start" font-weight="400">GPIO21</text>
+<text x="906" y="806" font-size="10" fill="#4b5563" text-anchor="middle">Pin 1: extremo del conector más lejano a los USB (soldadura cuadrada)</text>
+<text x="906" y="822" font-size="10" fill="#4b5563" text-anchor="middle">I2C bus 1: la Pi ya trae pull-ups de 1.8 kΩ en GPIO2/3</text>
+<text x="906" y="838" font-size="10" fill="#4b5563" text-anchor="middle">Arranque: GPIO9–27 con pull-down → actuadores apagados</text>
+<rect x="1168" y="128" width="604" height="228" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="1180" y="150" font-size="14" fill="#111827" font-weight="700">BOMBA · bomba de riego 12 V con relevador SRD-05VDC-SL-C</text>
+<text x="1180" y="170" font-size="10.5" fill="#4b5563">Bobina 5 V · 70 Ω ≈ 72 mA  ·  Q1 2N2222 (Ib ≈ 2.6 mA con 1 kΩ)  ·  contacto NO 10 A / 30 VDC</text>
+<text x="1180" y="186" font-size="10.5" fill="#4b5563">D1 y D2 1N4007 (flyback)  ·  bomba 12 V · 1.25 A  ·  salida digital ON/OFF</text>
+<rect x="1180" y="290" width="113" height="20" rx="10" fill="#fff" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1236.5" y="304" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="600">GPIO17 · pin 11</text>
+<polyline points="1293,300 1315.5,300" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1347.5,300 1370,300" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1315.5" y="294" width="32" height="12" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="1331.5" y="290" font-size="10.5" fill="#4b5563" text-anchor="middle">1 kΩ</text>
+<polyline points="1370,300 1386,300" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1370" cy="300" r="3" fill="#111827"/>
+<polyline points="1370,300 1370,304" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1370,332 1370,336" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1364" y="304" width="12" height="28" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="1360" y="322" font-size="10.5" fill="#4b5563" text-anchor="end">10 kΩ</text>
+<polyline points="1370,338 1370,344" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1360,344 1380,344" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1364,348 1376,348" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1368,352 1372,352" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1404" cy="300" r="18" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<polyline points="1386,300 1398,300" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1398,290 1398,310" fill="none" stroke="#111827" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1398,296 1412,287 1412,282" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1398,304 1412,313 1412,318" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1412,313 1403,312 1408,306" fill="#111827"/>
+<text x="1426" y="304" font-size="11" fill="#111827" font-weight="600">Q1 2N2222</text>
+<polyline points="1412,318 1412,338" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,338 1412,344" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1402,344 1422,344" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1406,348 1418,348" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1410,352 1414,352" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1365.4" y="198" width="93.19999999999999" height="20" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.6"/>
+<text x="1412" y="212" font-size="11" fill="#dc2626" text-anchor="middle" font-weight="600">+5 V (pin 2)</text>
+<polyline points="1412,218 1412,232" fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1402" y="232" width="20" height="32" rx="2" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<polyline points="1402,264 1422,232" fill="none" stroke="#111827" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,264 1412,282" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,226 1456,226" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,272 1456,272" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1412" cy="226" r="3" fill="#111827"/>
+<circle cx="1412" cy="272" r="3" fill="#111827"/>
+<polyline points="1456,226 1456,242" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1456,256 1456,272" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1449,256 1463,256 1456,243" fill="#111827"/>
+<polyline points="1448,242 1464,242" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1467" y="253" font-size="10.5" fill="#4b5563">D1</text>
+<text x="1398" y="252" font-size="10" fill="#4b5563" text-anchor="end">bobina</text>
+<polyline points="1484,248 1548,240" fill="none" stroke="#4b5563" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<rect x="1493.3" y="198" width="73.4" height="20" rx="10" fill="#fff" stroke="#9d174d" stroke-width="1.6"/>
+<text x="1530" y="212" font-size="11" fill="#9d174d" text-anchor="middle" font-weight="600">+12 V BUS</text>
+<polyline points="1530,218 1530,248" fill="none" stroke="#9d174d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1530" cy="248" r="3.5" fill="#111827"/>
+<polyline points="1530,248 1564,232" fill="none" stroke="#111827" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1570" cy="248" r="3.5" fill="#111827"/>
+<text x="1524" y="264" font-size="9.5" fill="#4b5563" text-anchor="end">COM</text>
+<text x="1570" y="264" font-size="9.5" fill="#4b5563" text-anchor="middle">NO</text>
+<polyline points="1570,248 1620,248 1620,270" fill="none" stroke="#9d174d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1620" cy="286" r="15" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<text x="1620" y="291" font-size="14" fill="#111827" text-anchor="middle" font-weight="700">M</text>
+<text x="1600" y="291" font-size="11" fill="#111827" text-anchor="end" font-weight="600">Bomba 12 V</text>
+<polyline points="1620,301 1620,314" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1620,314 1620,320" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1610,320 1630,320" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1614,324 1626,324" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1618,328 1622,328" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1620,260 1660,260" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1620,310 1660,310" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1620" cy="260" r="3" fill="#111827"/>
+<circle cx="1620" cy="310" r="3" fill="#111827"/>
+<polyline points="1660,260 1660,278" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1660,292 1660,310" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1653,292 1667,292 1660,279" fill="#111827"/>
+<polyline points="1652,278 1668,278" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1671" y="289" font-size="10.5" fill="#4b5563">D2</text>
+<rect x="1168" y="364" width="604" height="154" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="1180" y="386" font-size="14" fill="#111827" font-weight="700">VENT · ventilador DC 12 V con MOSFET IRLZ44N</text>
+<text x="1600" y="410" font-size="10.5" fill="#4b5563">PWM0 por hardware, 25 kHz</text>
+<text x="1600" y="427" font-size="10.5" fill="#4b5563">Gate 220 Ω + 10 kΩ a GND</text>
+<text x="1600" y="444" font-size="10.5" fill="#4b5563">IRLZ44N de nivel lógico</text>
+<text x="1600" y="461" font-size="10.5" fill="#4b5563">Vgs(th) 1–2 V · 55 V/47 A</text>
+<text x="1600" y="478" font-size="10.5" fill="#4b5563">D3 1N5819 (flyback)</text>
+<text x="1600" y="495" font-size="10.5" fill="#4b5563">Carga 12 V · 0.55 A</text>
+<rect x="1180" y="452" width="113" height="20" rx="10" fill="#fff" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1236.5" y="466" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="600">GPIO18 · pin 12</text>
+<polyline points="1293,462 1315.5,462" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1347.5,462 1370,462" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1315.5" y="456" width="32" height="12" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="1331.5" y="452" font-size="10.5" fill="#4b5563" text-anchor="middle">220 Ω</text>
+<polyline points="1370,462 1386,462" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1370" cy="462" r="3" fill="#111827"/>
+<polyline points="1370,462 1370,466" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1370,494 1370,498" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1364" y="466" width="12" height="28" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="1360" y="484" font-size="10.5" fill="#4b5563" text-anchor="end">10 kΩ</text>
+<polyline points="1370,500 1370,506" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1360,506 1380,506" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1364,510 1376,510" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1368,514 1372,514" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1404" cy="462" r="18" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<polyline points="1386,462 1396,462" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1396,453 1396,471" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1400,451 1400,473" fill="none" stroke="#111827" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1400,454 1412,454 1412,444" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1400,470 1412,470 1412,480" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1400,462 1412,462 1412,470" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1401,462 1408,458 1408,466" fill="#111827"/>
+<text x="1426" y="466" font-size="11" fill="#111827" font-weight="600">Q2 IRLZ44N</text>
+<text x="1382" y="456" font-size="9" fill="#4b5563" text-anchor="end">G</text>
+<text x="1416" y="442" font-size="9" fill="#4b5563">D</text>
+<text x="1416" y="489" font-size="9" fill="#4b5563">S</text>
+<polyline points="1412,480 1412,500" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,500 1412,506" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1402,506 1422,506" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1406,510 1418,510" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1410,514 1414,514" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1326.6" y="396" width="73.4" height="20" rx="10" fill="#fff" stroke="#9d174d" stroke-width="1.6"/>
+<text x="1363.3" y="410" font-size="11" fill="#9d174d" text-anchor="middle" font-weight="600">+12 V BUS</text>
+<polyline points="1400,406 1412,406 1412,413" fill="none" stroke="#9d174d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1412" cy="426" r="15" fill="#fff" stroke="#111827" stroke-width="1.8"/>
+<text x="1412" y="431" font-size="14" fill="#111827" text-anchor="middle" font-weight="700">M</text>
+<text x="1486" y="430" font-size="11" fill="#111827" font-weight="600">Ventilador 12 V</text>
+<polyline points="1412,439 1412,444" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,409 1452,409" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,442 1452,442" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1412" cy="409" r="3" fill="#111827"/>
+<circle cx="1412" cy="442" r="3" fill="#111827"/>
+<polyline points="1452,409 1452,418.5" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1452,432.5 1452,442" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1445,432.5 1459,432.5 1452,419.5" fill="#111827"/>
+<polyline points="1444,418.5 1460,418.5" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1463" y="429.5" font-size="10.5" fill="#4b5563">D3</text>
+<rect x="1168" y="526" width="604" height="154" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="1180" y="548" font-size="14" fill="#111827" font-weight="700">LED · tira LED de crecimiento 12 V con IRLZ44N</text>
+<text x="1600" y="572" font-size="10.5" fill="#4b5563">PWM1 por hardware, 1 kHz</text>
+<text x="1600" y="589" font-size="10.5" fill="#4b5563">Gate 220 Ω + 10 kΩ a GND</text>
+<text x="1600" y="606" font-size="10.5" fill="#4b5563">Carga resistiva: sin diodo</text>
+<text x="1600" y="623" font-size="10.5" fill="#4b5563">Tira 12 V · 0.70 A</text>
+<rect x="1180" y="614" width="113" height="20" rx="10" fill="#fff" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1236.5" y="628" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="600">GPIO13 · pin 33</text>
+<polyline points="1293,624 1315.5,624" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1347.5,624 1370,624" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1315.5" y="618" width="32" height="12" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="1331.5" y="614" font-size="10.5" fill="#4b5563" text-anchor="middle">220 Ω</text>
+<polyline points="1370,624 1386,624" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1370" cy="624" r="3" fill="#111827"/>
+<polyline points="1370,624 1370,628" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1370,656 1370,660" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1364" y="628" width="12" height="28" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="1360" y="646" font-size="10.5" fill="#4b5563" text-anchor="end">10 kΩ</text>
+<polyline points="1370,662 1370,668" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1360,668 1380,668" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1364,672 1376,672" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1368,676 1372,676" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1404" cy="624" r="18" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<polyline points="1386,624 1396,624" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1396,615 1396,633" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1400,613 1400,635" fill="none" stroke="#111827" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1400,616 1412,616 1412,606" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1400,632 1412,632 1412,642" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1400,624 1412,624 1412,632" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1401,624 1408,620 1408,628" fill="#111827"/>
+<text x="1426" y="628" font-size="11" fill="#111827" font-weight="600">Q3 IRLZ44N</text>
+<text x="1382" y="618" font-size="9" fill="#4b5563" text-anchor="end">G</text>
+<text x="1416" y="604" font-size="9" fill="#4b5563">D</text>
+<text x="1416" y="651" font-size="9" fill="#4b5563">S</text>
+<polyline points="1412,642 1412,662" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,662 1412,668" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1402,668 1422,668" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1406,672 1418,672" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1410,676 1414,676" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1326.6" y="558" width="73.4" height="20" rx="10" fill="#fff" stroke="#9d174d" stroke-width="1.6"/>
+<text x="1363.3" y="572" font-size="11" fill="#9d174d" text-anchor="middle" font-weight="600">+12 V BUS</text>
+<polyline points="1400,568 1412,568 1412,575" fill="none" stroke="#9d174d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1392" y="576" width="40" height="24" rx="3" fill="#fef3c7" stroke="#111827" stroke-width="1.6"/>
+<text x="1412" y="592" font-size="10" fill="#111827" text-anchor="middle" font-weight="700">LED</text>
+<text x="1442" y="592" font-size="11" fill="#111827" font-weight="600">Tira LED 12 V</text>
+<polyline points="1412,601 1412,606" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1168" y="688" width="604" height="156" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+<text x="1180" y="710" font-size="14" fill="#111827" font-weight="700">ALARMA · buzzer activo 12 V + LED rojo con 2N2222</text>
+<text x="1600" y="734" font-size="10.5" fill="#4b5563">Buzzer 12 V ≈ 30 mA</text>
+<text x="1600" y="751" font-size="10.5" fill="#4b5563">LED rojo + 1 kΩ ≈ 10 mA</text>
+<text x="1600" y="768" font-size="10.5" fill="#4b5563">Q4 2N2222, base 1 kΩ</text>
+<text x="1600" y="785" font-size="10.5" fill="#4b5563">D4 1N4148 (flyback)</text>
+<rect x="1180" y="778" width="113" height="20" rx="10" fill="#fff" stroke="#16a34a" stroke-width="1.6"/>
+<text x="1236.5" y="792" font-size="11" fill="#16a34a" text-anchor="middle" font-weight="600">GPIO27 · pin 13</text>
+<polyline points="1293,788 1315.5,788" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1347.5,788 1370,788" fill="none" stroke="#16a34a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1315.5" y="782" width="32" height="12" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="1331.5" y="778" font-size="10.5" fill="#4b5563" text-anchor="middle">1 kΩ</text>
+<polyline points="1370,788 1386,788" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1370" cy="788" r="3" fill="#111827"/>
+<polyline points="1370,788 1370,792" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1370,820 1370,824" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1364" y="792" width="12" height="28" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="1360" y="810" font-size="10.5" fill="#4b5563" text-anchor="end">10 kΩ</text>
+<polyline points="1370,826 1370,832" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1360,832 1380,832" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1364,836 1376,836" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1368,840 1372,840" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1404" cy="788" r="18" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<polyline points="1386,788 1398,788" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1398,778 1398,798" fill="none" stroke="#111827" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1398,784 1412,775 1412,770" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1398,792 1412,801 1412,806" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1412,801 1403,800 1408,794" fill="#111827"/>
+<text x="1426" y="792" font-size="11" fill="#111827" font-weight="600">Q4 2N2222</text>
+<polyline points="1412,806 1412,826" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,826 1412,832" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1402,832 1422,832" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1406,836 1418,836" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1410,840 1414,840" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1382,732 1498,732" fill="none" stroke="#9d174d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1498" y="722" width="73.4" height="20" rx="10" fill="#fff" stroke="#9d174d" stroke-width="1.6"/>
+<text x="1534.7" y="736" font-size="11" fill="#9d174d" text-anchor="middle" font-weight="600">+12 V BUS</text>
+<polyline points="1382,764 1468,764" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1412,764 1412,770" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1412" cy="764" r="3" fill="#111827"/>
+<circle cx="1412" cy="732" r="3" fill="#111827"/>
+<polyline points="1412,732 1412,740" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="1400" y="740" width="24" height="16" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="1412" y="752" font-size="9.5" fill="#111827" text-anchor="middle" font-weight="700">BZ</text>
+<polyline points="1412,756 1412,764" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="1468" cy="732" r="3" fill="#111827"/>
+<polygon points="1462,740 1474,740 1468,750" fill="#dc2626"/>
+<polyline points="1461,751 1475,751" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1468,732 1468,740" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1468,751 1468,764" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1478" y="756" font-size="10" fill="#4b5563">LED + 1 kΩ</text>
+<polyline points="1382,732 1382,741" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1382,755 1382,764" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1375,755 1389,755 1382,742" fill="#111827"/>
+<polyline points="1374,741 1390,741" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="1393" y="752" font-size="10.5" fill="#4b5563"></text>
+<text x="1376" y="752" font-size="10.5" fill="#4b5563" text-anchor="end">D4</text>
+<rect x="16" y="864" width="1768" height="286" rx="12" fill="#f8fafc" stroke="#d1d5db" stroke-width="1"/>
+<text x="34" y="890" font-size="15" fill="#4b5563" font-weight="700">ALIMENTACIÓN Y MEDICIÓN DEL BUS DE 12 V  (tierra común)</text>
+<rect x="40" y="924" width="170" height="90" rx="8" fill="#ffffff" stroke="#111827" stroke-width="1.6"/>
+<text x="125" y="950" font-size="13" fill="#111827" text-anchor="middle" font-weight="700">Fuente 12 V DC</text>
+<text x="125" y="968" font-size="11" fill="#4b5563" text-anchor="middle">5 A (60 W) recomendada</text>
+<text x="125" y="986" font-size="11" fill="#4b5563" text-anchor="middle">consumo máx. ≈ 2.6 A</text>
+<text x="214" y="962" font-size="14" fill="#9d174d" font-weight="700">+</text>
+<text x="214" y="1004" font-size="16" fill="#111827" font-weight="700">−</text>
+<polyline points="210,958 260,958" fill="none" stroke="#9d174d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="260" y="949" width="50" height="18" rx="9" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<polyline points="264,958 306,958" fill="none" stroke="#111827" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="285" y="942" font-size="11" fill="#111827" text-anchor="middle">Fusible 5 A</text>
+<polyline points="310,958 370,958" fill="none" stroke="#9d174d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="370" y="924" width="150" height="70" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="445" y="946" font-size="13" fill="#111827" text-anchor="middle" font-weight="700">ACS712-5A</text>
+<text x="445" y="963" font-size="11" fill="#4b5563" text-anchor="middle">IP+  →  IP−</text>
+<text x="445" y="980" font-size="11" fill="#4b5563" text-anchor="middle">VCC 5 V · OUT</text>
+<polyline points="520,958 580,958" fill="none" stroke="#9d174d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="580" y="924" width="160" height="70" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="660" y="946" font-size="13" fill="#111827" text-anchor="middle" font-weight="700">INA219</text>
+<text x="660" y="963" font-size="11" fill="#4b5563" text-anchor="middle">VIN+ → 0.1 Ω → VIN−</text>
+<text x="660" y="980" font-size="11" fill="#4b5563" text-anchor="middle">mide V del bus e I</text>
+<polyline points="740,958 1060,958" fill="none" stroke="#9d174d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+<text x="900" y="948" font-size="13" fill="#9d174d" text-anchor="middle" font-weight="700">+12 V BUS</text>
+<polyline points="1060,958 1060,928 1100,928" fill="none" stroke="#9d174d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1100,923 1110,928 1100,933" fill="#9d174d"/>
+<text x="1116" y="932" font-size="11.5" fill="#111827">COM del relevador (bomba)</text>
+<polyline points="1060,958 1060,952 1100,952" fill="none" stroke="#9d174d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1100,947 1110,952 1100,957" fill="#9d174d"/>
+<text x="1116" y="956" font-size="11.5" fill="#111827">+ ventilador</text>
+<polyline points="1060,958 1060,976 1100,976" fill="none" stroke="#9d174d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1100,971 1110,976 1100,981" fill="#9d174d"/>
+<text x="1116" y="980" font-size="11.5" fill="#111827">+ tira LED</text>
+<polyline points="1060,958 1060,1000 1100,1000" fill="none" stroke="#9d174d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polygon points="1100,995 1110,1000 1100,1005" fill="#9d174d"/>
+<text x="1116" y="1004" font-size="11.5" fill="#111827">+ buzzer / LED alarma</text>
+<polyline points="445,994 445,1008" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="445,1008 445,1018" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="445,1046 445,1056" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="439" y="1018" width="12" height="28" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="435" y="1036" font-size="10.5" fill="#4b5563" text-anchor="end">R1 10 kΩ</text>
+<circle cx="445" cy="1056" r="3.5" fill="#111827"/>
+<polyline points="445,1056 505,1056" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="505" y="1046" width="80" height="20" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="545" y="1060" font-size="11" fill="#7c3aed" text-anchor="middle" font-weight="600">ADS1115 A1</text>
+<polyline points="445,1056 445,1066" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="445,1094 445,1104" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="439" y="1066" width="12" height="28" rx="2" fill="#fff" stroke="#111827" stroke-width="1.6"/>
+<text x="435" y="1084" font-size="10.5" fill="#4b5563" text-anchor="end">R2 20 kΩ</text>
+<polyline points="445,1108 445,1114" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="435,1114 455,1114" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="439,1118 451,1118" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="443,1122 447,1122" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="780" y="1038" font-size="11.5" fill="#7c3aed">Divisor del ACS712: Vout × 2/3.  0 A → 2.50 V → 1.67 V ;  +5 A → 3.43 V → 2.28 V</text>
+<text x="780" y="1056" font-size="11.5" fill="#4b5563">El ADS1115 alimentado a 3.3 V no admite más de 3.3 V en sus entradas.</text>
+<rect x="1420" y="924" width="160" height="70" rx="8" fill="#ecfdf5" stroke="#16a34a" stroke-width="2"/>
+<text x="1500" y="950" font-size="13" fill="#111827" text-anchor="middle" font-weight="700">Raspberry Pi 4</text>
+<text x="1500" y="970" font-size="11" fill="#4b5563" text-anchor="middle">GND: pines 6, 9, 14,</text>
+<text x="1500" y="986" font-size="11" fill="#4b5563" text-anchor="middle">20, 25, 30, 34, 39</text>
+<rect x="1610" y="924" width="160" height="70" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<text x="1690" y="950" font-size="13" fill="#111827" text-anchor="middle" font-weight="700">Fuente USB-C</text>
+<text x="1690" y="970" font-size="11" fill="#4b5563" text-anchor="middle">oficial 5.1 V · 3 A</text>
+<text x="1690" y="986" font-size="11" fill="#4b5563" text-anchor="middle">(solo para la Pi)</text>
+<polyline points="1610,958 1580,958" fill="none" stroke="#dc2626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="125,1014 125,1114" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1500,994 1500,1114" fill="none" stroke="#111827" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="60,1114 1760,1114" fill="none" stroke="#111827" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+<text x="910" y="1136" font-size="12.5" fill="#111827" text-anchor="middle" font-weight="600">GND COMÚN: negativo (−) de la fuente de 12 V = GND de la Raspberry Pi = GND de todos los módulos y emisores/fuentes de Q1–Q4</text>
+<polyline points="300,1088 300,1114" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="1240,1088 1240,1114" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<polyline points="720,994 720,1114" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="300" y="1084" font-size="10.5" fill="#4b5563" text-anchor="middle">sensores</text>
+<text x="726" y="1084" font-size="10.5" fill="#4b5563">GND INA219 / ACS712</text>
+<text x="1240" y="1084" font-size="10.5" fill="#4b5563" text-anchor="middle">Q1–Q4 y cargas</text>
+<text x="28" y="1186" font-size="12.2" fill="#111827" font-weight="400">1. Los GPIO de la Raspberry Pi trabajan a 3.3 V y NO toleran 5 V. Alimenta DHT22, BH1750, INA219, ADS1115 y el sensor de suelo con 3V3 (pines 1/17).</text>
+<text x="912" y="1186" font-size="12.2" fill="#111827" font-weight="400">2. El ACS712 necesita 5 V; su salida (hasta 3.43 V) baja con el divisor 10 kΩ / 20 kΩ antes de la entrada A1 del ADS1115.</text>
+<text x="28" y="1212" font-size="12.2" fill="#111827" font-weight="400">3. I2C (bus 1, GPIO2/3): BH1750 = 0x23, INA219 = 0x40, ADS1115 = 0x48. Comprobar con:  sudo i2cdetect -y 1</text>
+<text x="912" y="1212" font-size="12.2" fill="#111827" font-weight="400">4. DHT22: protocolo de un hilo propio, con pull-up de 10 kΩ (muchos módulos ya la traen). Linux: dtoverlay=dht11,gpiopin=4 (sirve para DHT22).</text>
+<text x="28" y="1238" font-size="12.2" fill="#111827" font-weight="400">5. PWM por hardware: GPIO18 = PWM0 (ventilador) y GPIO13 = PWM1 (LED). config.txt: dtoverlay=pwm-2chan,pin=18,func=2,pin2=13,func2=4</text>
+<text x="912" y="1238" font-size="12.2" fill="#111827" font-weight="400">6. Diodos flyback con el cátodo (banda) hacia el positivo: 1N4007 en bobina y bomba, 1N5819 en el ventilador, 1N4148 en el buzzer.</text>
+<text x="28" y="1264" font-size="12.2" fill="#111827" font-weight="400">7. Las cargas de 12 V nunca pasan por la Raspberry Pi: solo comparten la tierra. No alimentes la Pi con 12 V sin un regulador de 5.1 V / 3 A.</text>
+<text x="912" y="1264" font-size="12.2" fill="#9d174d" font-weight="600">8. Hoy el servidor EMULA estos sensores y actuadores; este diagrama es la referencia para conectarlos físicamente (trabajo futuro).</text>
+<text x="28" y="1292" font-size="10.5" fill="#4b5563">Proyecto final · Sistemas de Información Web · IPN ESIME Zacatenco · 4CV4. Valores de las hojas de datos: DHT22 (Aosong), BH1750FVI (ROHM), INA219 (TI), ADS1115 (TI), ACS712 (Allegro), IRLZ44N (Infineon), 2N2222A, SRD-05VDC-SL-C (Songle).</text>
+</svg>

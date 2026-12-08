@@ -1,0 +1,113 @@
+{{setVar 'temp' (float 15 34)}}{{setVar 'hum' (float 42 86)}}{{setVar 'luz' (int 1500 46000)}}{{setVar 'suelo' (float 32 72)}}{{setVar 'volt' (float 11.3 12.7)}}{{setVar 'corr' (float 0.2 2.8)}}
+{
+  "ok": true,
+  "datos": {
+    "fecha": "{{now}}",
+    "simulacion": { "horaSimulada": "{{now 'HH:mm'}}", "esDeDia": true, "intervaloMs": 2000, "cicloDiaMin": 10, "ciclos": 0 },
+    "resumen": { "eventosPendientes": 2 },
+    "sensores": [
+      {
+        "id": 1, "clave": "TEMP", "nombre": "Temperatura ambiente", "magnitud": "Temperatura", "unidad": "°C",
+        "modeloReferencia": "DHT22 (AM2302)", "interfaz": "Digital 1-Wire",
+        "descripcion": "Mide la temperatura del aire dentro del invernadero.",
+        "rango": { "min": -40, "max": 80 }, "resolucion": 0.1, "precision": "±0.5 °C", "valorNominal": 24,
+        "normal": { "min": 18, "max": 28 }, "alerta": { "min": 12, "max": 35 }, "decimales": 1,
+        "valor": {{toFixed @temp 1}},
+        "estado": "{{#if (lt @temp 12)}}FUERA_DE_RANGO{{else if (gt @temp 35)}}FUERA_DE_RANGO{{else if (lt @temp 18)}}ALERTA{{else if (gt @temp 28)}}ALERTA{{else}}OK{{/if}}",
+        "fecha": "{{now}}"
+      },
+      {
+        "id": 2, "clave": "HUM", "nombre": "Humedad relativa", "magnitud": "Humedad relativa", "unidad": "%",
+        "modeloReferencia": "DHT22 (AM2302)", "interfaz": "Digital 1-Wire",
+        "descripcion": "Mide la humedad relativa del aire.",
+        "rango": { "min": 0, "max": 100 }, "resolucion": 0.1, "precision": "±2 % HR", "valorNominal": 65,
+        "normal": { "min": 50, "max": 80 }, "alerta": { "min": 35, "max": 90 }, "decimales": 1,
+        "valor": {{toFixed @hum 1}},
+        "estado": "{{#if (lt @hum 35)}}FUERA_DE_RANGO{{else if (gt @hum 90)}}FUERA_DE_RANGO{{else if (lt @hum 50)}}ALERTA{{else if (gt @hum 80)}}ALERTA{{else}}OK{{/if}}",
+        "fecha": "{{now}}"
+      },
+      {
+        "id": 3, "clave": "LUZ", "nombre": "Iluminancia", "magnitud": "Iluminancia", "unidad": "lx",
+        "modeloReferencia": "BH1750", "interfaz": "I2C",
+        "descripcion": "Mide la intensidad de luz que reciben las plantas (natural + lámpara LED).",
+        "rango": { "min": 0, "max": 65535 }, "resolucion": 1, "precision": "±20 %", "valorNominal": 20000,
+        "normal": { "min": 10000, "max": 40000 }, "alerta": { "min": 0, "max": 55000 }, "decimales": 0,
+        "valor": {{@luz}},
+        "estado": "{{#if (gt @luz 55000)}}FUERA_DE_RANGO{{else if (lt @luz 10000)}}ALERTA{{else if (gt @luz 40000)}}ALERTA{{else}}OK{{/if}}",
+        "fecha": "{{now}}"
+      },
+      {
+        "id": 4, "clave": "SUELO", "nombre": "Humedad del suelo", "magnitud": "Humedad volumétrica", "unidad": "%",
+        "modeloReferencia": "Capacitivo v1.2", "interfaz": "Analógica (ADC 10 bits)",
+        "descripcion": "Mide el contenido de agua del sustrato; determina la necesidad de riego.",
+        "rango": { "min": 0, "max": 100 }, "resolucion": 0.1, "precision": "±3 %", "valorNominal": 55,
+        "normal": { "min": 40, "max": 70 }, "alerta": { "min": 25, "max": 85 }, "decimales": 1,
+        "valor": {{toFixed @suelo 1}},
+        "estado": "{{#if (lt @suelo 25)}}FUERA_DE_RANGO{{else if (gt @suelo 85)}}FUERA_DE_RANGO{{else if (lt @suelo 40)}}ALERTA{{else if (gt @suelo 70)}}ALERTA{{else}}OK{{/if}}",
+        "fecha": "{{now}}"
+      },
+      {
+        "id": 5, "clave": "VOLT", "nombre": "Voltaje de alimentación", "magnitud": "Voltaje DC", "unidad": "V",
+        "modeloReferencia": "INA219", "interfaz": "I2C",
+        "descripcion": "Mide el voltaje del bus de 12 V que alimenta a los actuadores.",
+        "rango": { "min": 0, "max": 26 }, "resolucion": 0.01, "precision": "±0.5 %", "valorNominal": 12,
+        "normal": { "min": 11.5, "max": 12.8 }, "alerta": { "min": 10.5, "max": 13.5 }, "decimales": 2,
+        "valor": {{toFixed @volt 2}},
+        "estado": "{{#if (lt @volt 10.5)}}FUERA_DE_RANGO{{else if (gt @volt 13.5)}}FUERA_DE_RANGO{{else if (lt @volt 11.5)}}ALERTA{{else if (gt @volt 12.8)}}ALERTA{{else}}OK{{/if}}",
+        "fecha": "{{now}}"
+      },
+      {
+        "id": 6, "clave": "CORR", "nombre": "Corriente total", "magnitud": "Corriente DC", "unidad": "A",
+        "modeloReferencia": "ACS712-5A", "interfaz": "Analógica (ADC 10 bits)",
+        "descripcion": "Mide la corriente total consumida por los actuadores; detecta sobrecargas.",
+        "rango": { "min": 0, "max": 5 }, "resolucion": 0.01, "precision": "±1.5 %", "valorNominal": 1,
+        "normal": { "min": 0, "max": 2.5 }, "alerta": { "min": 0, "max": 3 }, "decimales": 2,
+        "valor": {{toFixed @corr 2}},
+        "estado": "{{#if (gt @corr 3)}}FUERA_DE_RANGO{{else if (gt @corr 2.5)}}ALERTA{{else}}OK{{/if}}",
+        "fecha": "{{now}}"
+      }
+    ],
+    "actuadores": [
+      {
+        "id": 1, "clave": "BOMBA", "nombre": "Bomba de riego", "tipo": "RELEVADOR",
+        "modeloReferencia": "Bomba 12 V + relevador SRD-05VDC-SL-C", "interfaz": "Salida digital (GPIO)",
+        "descripcion": "Bomba sumergible que riega el sustrato. Se acciona con un relevador.",
+        "voltajeNominal": 12, "corrienteNominal": 1.25, "potenciaNominal": 15, "regulable": false,
+        "estado": "{{getGlobalVar 'est_BOMBA' null 'APAGADO'}}", "nivel": 100,
+        "modo": "{{getGlobalVar 'mod_BOMBA' null 'MANUAL'}}", "conectado": true,
+        "corrienteA": {{#if (eq (getGlobalVar 'est_BOMBA' null 'APAGADO') 'ENCENDIDO')}}1.25{{else}}0{{/if}}
+      },
+      {
+        "id": 2, "clave": "VENT", "nombre": "Ventilador", "tipo": "MOTOR",
+        "modeloReferencia": "Ventilador DC 12 V + MOSFET IRLZ44N", "interfaz": "PWM 25 kHz",
+        "descripcion": "Extrae aire caliente y húmedo. Velocidad regulable por PWM.",
+        "voltajeNominal": 12, "corrienteNominal": 0.55, "potenciaNominal": 6.6, "regulable": true,
+        "estado": "{{getGlobalVar 'est_VENT' null 'APAGADO'}}", "nivel": {{getGlobalVar 'niv_VENT' null 0}},
+        "modo": "{{getGlobalVar 'mod_VENT' null 'MANUAL'}}", "conectado": true,
+        "corrienteA": {{#if (eq (getGlobalVar 'est_VENT' null 'APAGADO') 'ENCENDIDO')}}{{toFixed (multiply 0.0055 (getGlobalVar 'niv_VENT' null 0)) 2}}{{else}}0{{/if}}
+      },
+      {
+        "id": 3, "clave": "LED", "nombre": "Lámpara LED de crecimiento", "tipo": "LED",
+        "modeloReferencia": "Tira LED full spectrum 12 V", "interfaz": "PWM 1 kHz",
+        "descripcion": "Iluminación suplementaria cuando la luz natural es insuficiente.",
+        "voltajeNominal": 12, "corrienteNominal": 0.7, "potenciaNominal": 8.4, "regulable": true,
+        "estado": "{{getGlobalVar 'est_LED' null 'APAGADO'}}", "nivel": {{getGlobalVar 'niv_LED' null 0}},
+        "modo": "{{getGlobalVar 'mod_LED' null 'MANUAL'}}", "conectado": true,
+        "corrienteA": {{#if (eq (getGlobalVar 'est_LED' null 'APAGADO') 'ENCENDIDO')}}{{toFixed (multiply 0.007 (getGlobalVar 'niv_LED' null 0)) 2}}{{else}}0{{/if}}
+      },
+      {
+        "id": 4, "clave": "ALARMA", "nombre": "Alarma (buzzer + LED)", "tipo": "ALARMA",
+        "modeloReferencia": "Buzzer activo 12 V + LED rojo", "interfaz": "Salida digital (GPIO)",
+        "descripcion": "Aviso sonoro y luminoso ante condiciones críticas o fallas.",
+        "voltajeNominal": 12, "corrienteNominal": 0.08, "potenciaNominal": 0.96, "regulable": false,
+        "estado": "{{getGlobalVar 'est_ALARMA' null 'APAGADO'}}", "nivel": 100,
+        "modo": "{{getGlobalVar 'mod_ALARMA' null 'MANUAL'}}", "conectado": true,
+        "corrienteA": {{#if (eq (getGlobalVar 'est_ALARMA' null 'APAGADO') 'ENCENDIDO')}}0.08{{else}}0{{/if}}
+      }
+    ],
+    "eventosRecientes": [
+      { "id": 2, "tipo": "ALERTA", "severidad": "ADVERTENCIA", "mensaje": "Temperatura ambiente en alerta: 29.4 °C (normal 18–28 °C).", "valor": 29.4, "atendido": false, "fecha": "{{dateTimeShift minutes=-3}}", "sensor": { "clave": "TEMP", "nombre": "Temperatura ambiente" }, "actuador": null },
+      { "id": 1, "tipo": "INFO", "severidad": "INFO", "mensaje": "Servidor emulado con Mockoon (Etapa 2).", "valor": null, "atendido": true, "fecha": "{{dateTimeShift minutes=-10}}", "sensor": null, "actuador": null }
+    ]
+  }
+}

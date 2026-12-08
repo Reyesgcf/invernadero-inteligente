@@ -1,0 +1,19 @@
+{{setVar 'clave' (urlParam 'clave')}}{{setVar 'accion' (body 'accion' '')}}
+{{#if (eq @accion 'ENCENDER')}}{{setGlobalVar (concat 'est_' @clave) 'ENCENDIDO'}}{{/if}}
+{{#if (eq @accion 'APAGAR')}}{{setGlobalVar (concat 'est_' @clave) 'APAGADO'}}{{/if}}
+{{#if (eq @accion 'RESET')}}{{setGlobalVar (concat 'est_' @clave) 'APAGADO'}}{{/if}}
+{{#if (eq @accion 'MODO')}}{{setGlobalVar (concat 'mod_' @clave) (body 'valor' 'MANUAL')}}{{/if}}
+{{#if (eq @accion 'NIVEL')}}{{setGlobalVar (concat 'niv_' @clave) (body 'valor' 0)}}{{#if (gt (body 'valor' 0) 0)}}{{setGlobalVar (concat 'est_' @clave) 'ENCENDIDO'}}{{else}}{{setGlobalVar (concat 'est_' @clave) 'APAGADO'}}{{/if}}{{/if}}
+{
+  "ok": true,
+  "datos": {
+    "mensaje": "Comando {{@accion}} aplicado a {{@clave}} (servidor emulado en Mockoon).",
+    "actuador": {
+      "clave": "{{@clave}}",
+      "estado": "{{getGlobalVar (concat 'est_' @clave) null 'APAGADO'}}",
+      "nivel": {{getGlobalVar (concat 'niv_' @clave) null 0}},
+      "modo": "{{getGlobalVar (concat 'mod_' @clave) null 'MANUAL'}}",
+      "conectado": true
+    }
+  }
+}

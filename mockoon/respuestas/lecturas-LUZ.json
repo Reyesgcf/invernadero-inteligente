@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "datos": {
+    "sensor": {
+      "clave": "LUZ", "nombre": "Iluminancia", "magnitud": "Iluminancia", "unidad": "lx",
+      "modeloReferencia": "BH1750",
+      "rango": { "min": 0, "max": 65535 },
+      "normal": { "min": 10000, "max": 40000 },
+      "alerta": { "min": 0, "max": 55000 },
+      "decimales": 0
+    },
+    "lecturas": [
+      {{#repeat 60 comma=true}}
+      { "valor": {{toFixed (float 15000 35000) 0}}, "estado": "OK", "fecha": "{{dateTimeShift seconds=(multiply (subtract @index 59) 2)}}" }
+      {{/repeat}}
+    ],
+    "estadisticas": { "minutos": 60, "minimo": 15000, "maximo": 35000, "promedio": null, "total": 60, "fueraDeNormal": 0 }
+  }
+}

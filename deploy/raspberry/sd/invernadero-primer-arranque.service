@@ -1,0 +1,21 @@
+# Servicio de un solo uso: instala el proyecto en el primer arranque.
+# cloud-init (runcmd del user-data) lo copia a /etc/systemd/system/,
+# lo habilita y lo arranca. primer-arranque.sh lo desactiva al terminar
+# bien; si falla, vuelve a intentarlo en el siguiente encendido.
+#
+#   journalctl -u invernadero-primer-arranque -f    ver el avance
+
+[Unit]
+Description=Invernadero Inteligente - instalacion en el primer arranque
+After=network-online.target time-sync.target cloud-final.service
+Wants=network-online.target
+ConditionPathExists=/boot/firmware/invernadero/primer-arranque.sh
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /boot/firmware/invernadero/primer-arranque.sh
+TimeoutStartSec=0
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

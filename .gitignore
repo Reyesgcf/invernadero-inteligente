@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno locales (cada integrante tiene la suya)
+.env
+
+# CSS generado por Tailwind (se construye con `npm run build:css`)
+public/css/styles.css
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# Configuración local de Claude y archivos temporales de Office
+.claude/
+~$*

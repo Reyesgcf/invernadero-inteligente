@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "datos": {
+    "sensor": {
+      "clave": "HUM", "nombre": "Humedad relativa", "magnitud": "Humedad relativa", "unidad": "%",
+      "modeloReferencia": "DHT22 (AM2302)",
+      "rango": { "min": 0, "max": 100 },
+      "normal": { "min": 50, "max": 80 },
+      "alerta": { "min": 35, "max": 90 },
+      "decimales": 1
+    },
+    "lecturas": [
+      {{#repeat 60 comma=true}}
+      { "valor": {{toFixed (float 55 75) 1}}, "estado": "OK", "fecha": "{{dateTimeShift seconds=(multiply (subtract @index 59) 2)}}" }
+      {{/repeat}}
+    ],
+    "estadisticas": { "minutos": 60, "minimo": 55, "maximo": 75, "promedio": null, "total": 60, "fueraDeNormal": 0 }
+  }
+}

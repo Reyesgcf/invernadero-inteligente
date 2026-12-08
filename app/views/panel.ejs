@@ -1,0 +1,116 @@
+<%- include('partials/head') %>
+<%- include('partials/encabezado') %>
+
+<main class="mx-auto w-full max-w-7xl flex-1 space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+
+  <!-- Encabezado de la página -->
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="min-w-0">
+      <h1 class="text-2xl font-bold text-slate-900">Panel de control</h1>
+      <p class="mt-1 text-sm text-slate-500">Monitoreo de sensores y control de actuadores emulados en el servidor.</p>
+    </div>
+    <dl class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+      <div class="flex gap-1.5">
+        <dt class="text-slate-500">Hora simulada:</dt>
+        <dd id="hora-simulada" class="font-semibold tabular-nums text-slate-800">--:--</dd>
+      </div>
+      <div class="flex gap-1.5">
+        <dt class="text-slate-500">Última lectura:</dt>
+        <dd id="ultima-actualizacion" class="font-semibold tabular-nums text-slate-800">—</dd>
+      </div>
+    </dl>
+  </div>
+
+  <!-- Resumen de estados -->
+  <section aria-label="Resumen" class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div class="tarjeta flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-700" aria-hidden="true">✓</span>
+      <div class="min-w-0">
+        <p class="text-xs font-medium uppercase leading-tight tracking-wide text-slate-500">Sensores OK</p>
+        <p id="resumen-ok" class="text-2xl font-bold tabular-nums text-slate-900">–</p>
+      </div>
+    </div>
+    <div class="tarjeta flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-amber-100 text-amber-700" aria-hidden="true">!</span>
+      <div class="min-w-0">
+        <p class="text-xs font-medium uppercase leading-tight tracking-wide text-slate-500">En alerta</p>
+        <p id="resumen-alerta" class="text-2xl font-bold tabular-nums text-slate-900">–</p>
+      </div>
+    </div>
+    <div class="tarjeta flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-red-100 text-red-700" aria-hidden="true">✕</span>
+      <div class="min-w-0">
+        <p class="text-xs font-medium uppercase leading-tight tracking-wide text-slate-500">Fuera de rango</p>
+        <p id="resumen-fuera" class="text-2xl font-bold tabular-nums text-slate-900">–</p>
+      </div>
+    </div>
+    <a href="/eventos" class="tarjeta flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 transition hover:ring-slate-300">
+      <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sky-100 text-sky-700" aria-hidden="true">≡</span>
+      <div class="min-w-0">
+        <p class="text-xs font-medium uppercase leading-tight tracking-wide text-slate-500">Eventos pendientes</p>
+        <p id="resumen-eventos" class="text-2xl font-bold tabular-nums text-slate-900">–</p>
+      </div>
+    </a>
+  </section>
+
+  <!-- Sensores -->
+  <section aria-labelledby="titulo-sensores">
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <h2 id="titulo-sensores" class="titulo-seccion">Sensores</h2>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+        <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-emerald-300"></span>Normal</span>
+        <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-amber-200"></span>Alerta</span>
+        <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-red-200"></span>Fuera de rango</span>
+      </p>
+    </div>
+    <div id="lista-sensores" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <% for (let i = 0; i < 6; i++) { %>
+        <div class="tarjeta h-44 animate-pulse" aria-hidden="true">
+          <div class="h-4 w-1/2 rounded bg-slate-200"></div>
+          <div class="mt-6 h-20 rounded bg-slate-100"></div>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- Actuadores -->
+  <section aria-labelledby="titulo-actuadores">
+    <h2 id="titulo-actuadores" class="titulo-seccion mb-3">Actuadores</h2>
+    <div id="lista-actuadores" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <% for (let i = 0; i < 4; i++) { %>
+        <div class="tarjeta h-56 animate-pulse" aria-hidden="true">
+          <div class="h-4 w-2/3 rounded bg-slate-200"></div>
+          <div class="mt-6 h-24 rounded bg-slate-100"></div>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <!-- Tendencia y eventos -->
+  <section class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div class="tarjeta lg:col-span-2">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="titulo-seccion">Tendencia (últimas lecturas)</h2>
+        <label class="flex items-center gap-2 text-sm text-slate-600">
+          <span>Sensor</span>
+          <select id="selector-sensor" class="campo-select"></select>
+        </label>
+      </div>
+      <div class="relative mt-4 h-72">
+        <canvas id="grafica-tendencia" aria-label="Gráfica de tendencia del sensor seleccionado" role="img"></canvas>
+      </div>
+    </div>
+
+    <div class="tarjeta flex flex-col">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="titulo-seccion">Eventos recientes</h2>
+        <a href="/eventos" class="shrink-0 text-sm font-medium text-emerald-700 hover:text-emerald-800">Ver todos →</a>
+      </div>
+      <ul id="lista-eventos" class="mt-3 divide-y divide-slate-100">
+        <li class="py-3 text-sm text-slate-400">Cargando…</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/pie') %>

@@ -1,0 +1,53 @@
+<%- include('partials/head') %>
+<%- include('partials/encabezado') %>
+
+<main class="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <div class="min-w-0">
+      <h1 class="text-2xl font-bold text-slate-900">Eventos</h1>
+      <p class="mt-1 text-sm text-slate-500">Sobrecargas, desconexiones, fallas y cambios de estado de los sensores.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="inline-flex rounded-lg bg-white p-1 shadow-sm ring-1 ring-slate-200" role="group" aria-label="Filtro de eventos">
+        <button type="button" data-filtro="todos" class="rounded-md px-3 py-1.5 text-sm font-medium">Todos</button>
+        <button type="button" data-filtro="pendientes" class="rounded-md px-3 py-1.5 text-sm font-medium">Pendientes <span id="contador-pendientes" class="tabular-nums"></span></button>
+      </div>
+      <button id="boton-atender-todos" type="button" class="boton-secundario">Marcar todos como atendidos</button>
+    </div>
+  </div>
+
+  <!-- Tabla de eventos -->
+  <section class="min-w-0 overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[760px] text-left text-sm">
+        <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+          <tr>
+            <th scope="col" class="px-5 py-3 font-semibold">Fecha y hora</th>
+            <th scope="col" class="px-5 py-3 font-semibold">Severidad</th>
+            <th scope="col" class="px-5 py-3 font-semibold">Tipo</th>
+            <th scope="col" class="px-5 py-3 font-semibold">Dispositivo</th>
+            <th scope="col" class="px-5 py-3 font-semibold">Mensaje</th>
+            <th scope="col" class="px-5 py-3 text-right font-semibold">Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-eventos" class="divide-y divide-slate-100">
+          <tr><td colspan="6" class="px-5 py-6 text-center text-slate-400">Cargando…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Pruebas de fallas -->
+  <section class="tarjeta" aria-labelledby="titulo-fallas">
+    <h2 id="titulo-fallas" class="titulo-seccion">Emulación de fallas (demostración)</h2>
+    <p class="mt-1 text-sm text-slate-500">Provoca una falla en la simulación del servidor para comprobar la detección de eventos, la protección por sobrecarga y la alarma.</p>
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <button type="button" data-falla="SOBRECARGA" class="boton-secundario">⚡ Sobrecarga (bomba)</button>
+      <button type="button" data-falla="DESCONEXION" class="boton-secundario">🔌 Desconexión de sensor</button>
+      <button type="button" data-falla="FALLA" class="boton-secundario">⚠ Falla de actuador</button>
+      <button type="button" data-falla="CAIDA_TENSION" class="boton-secundario">↓ Caída de tensión</button>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/pie') %>

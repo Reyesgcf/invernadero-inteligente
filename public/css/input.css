@@ -1,0 +1,52 @@
+/*
+ * Hoja de estilos fuente de Tailwind CSS v4.
+ * Se compila a public/css/styles.css con:  npm run build:css
+ */
+@import "tailwindcss";
+
+/* Archivos donde Tailwind busca clases utilizadas */
+@source "../../app/views";
+@source "../js";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled),
+  [role="switch"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/*
+ * Componentes reutilizables (definidos como utilidades de Tailwind v4,
+ * así pueden combinarse con otras clases sin problemas de prioridad).
+ */
+@utility tarjeta {
+  @apply min-w-0 rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200;
+}
+@utility titulo-seccion {
+  @apply text-lg font-semibold text-slate-900;
+}
+@utility campo-select {
+  @apply max-w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 shadow-sm focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/30 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility boton {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold whitespace-nowrap shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility boton-primario {
+  @apply boton bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:ring-emerald-500;
+}
+@utility boton-secundario {
+  @apply boton bg-white text-slate-700 ring-1 ring-slate-300 ring-inset hover:bg-slate-50 focus-visible:ring-slate-400;
+}
+@utility boton-peligro {
+  @apply boton bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500;
+}
+@utility insignia {
+  @apply inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset;
+}
